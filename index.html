@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syntax Surgery – Cloze Test Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">⌥ Syntax Surgery</div>
+    <div class="nav-links">
+      <button class="nav-btn active" data-page="home">Trang Chủ</button>
+      <button class="nav-btn" data-page="guide">Hướng Dẫn</button>
+      <button class="nav-btn" data-page="practice">Luyện Tập</button>
+      <button class="nav-btn" data-page="progress">Tiến Trình</button>
+    </div>
+    <button class="hamburger" id="hamburger">☰</button>
+  </nav>
+
+  <!-- PAGES -->
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-badge">Luyện Ngữ Pháp B1 → C1</div>
+      <h1 class="hero-title">Syntax<br><span class="accent">Surgery</span></h1>
+      <p class="hero-sub">Làm chủ tiếng Anh qua nhận diện cấu trúc câu — không cần dịch nghĩa.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" data-page="practice">Bắt Đầu Luyện Tập</button>
+        <button class="btn-ghost" data-page="guide">Xem Hướng Dẫn</button>
+      </div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feat-icon">⚡</div>
+        <h3>Quy Tắc Láng Giềng</h3>
+        <p>Xác định dạng từ đúng bằng cách phân tích các từ xung quanh chỗ trống — không cần dịch nghĩa câu.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🎯</div>
+        <h3>Giải Thích Ngay Lập Tức</h3>
+        <p>Mỗi đáp án đều có giải thích quy tắc cú pháp cụ thể bằng tiếng Việt.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">📊</div>
+        <h3>Phân Tích Lỗi Sai</h3>
+        <p>Theo dõi quy tắc nào bạn hay sai nhất và nhận bài tập tập trung vào điểm yếu đó.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feat-icon">🧠</div>
+        <h3>50 Đoạn Văn</h3>
+        <p>Chủ đề thực tế: khám phá không gian, AI trong giáo dục, ngôn ngữ học — sẵn sàng cho kỳ thi.</p>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">Câu Đã Làm</span></div>
+      <div class="stat"><span class="stat-num" id="stat-acc">—</span><span class="stat-label">Độ Chính Xác</span></div>
+      <div class="stat"><span class="stat-num">50</span><span class="stat-label">Bài Có Sẵn</span></div>
+    </div>
+  </div>
+
+  <!-- GUIDE -->
+  <div id="page-guide" class="page">
+    <div class="page-header">
+      <h2>Hướng Dẫn <span class="accent">Ngữ Pháp</span></h2>
+      <p>Bảy quy tắc cấu trúc giúp bạn giải quyết mọi bài cloze test.</p>
+    </div>
+    <div class="rule-list" id="rule-list"></div>
+  </div>
+
+  <!-- PRACTICE -->
+  <div id="page-practice" class="page">
+    <div class="practice-header">
+      <div class="passage-nav">
+        <button id="prev-passage" class="nav-arrow">←</button>
+        <span id="passage-label">Passage 1 / 30</span>
+        <button id="next-passage" class="nav-arrow">→</button>
+      </div>
+      <div class="passage-progress">
+        <div class="progress-bar"><div class="progress-fill" id="passage-progress-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="passage-card" id="passage-card">
+      <div class="passage-topic" id="passage-topic"></div>
+      <div class="passage-text" id="passage-text"></div>
+    </div>
+
+    <div class="questions-area" id="questions-area"></div>
+
+    <div class="practice-controls">
+      <button class="btn-hint" id="hint-btn">💡 Gợi Ý</button>
+      <button class="btn-primary" id="submit-btn">Nộp Bài</button>
+      <button class="btn-ghost" id="next-btn" style="display:none">Bài Tiếp Theo →</button>
+    </div>
+
+    <div class="hint-box" id="hint-box" style="display:none"></div>
+    <div class="results-panel" id="results-panel" style="display:none"></div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div id="page-progress" class="page">
+    <div class="page-header">
+      <h2>Tiến Trình <span class="accent">Của Bạn</span></h2>
+      <p>Phân tích chi tiết hiệu suất theo từng quy tắc cú pháp.</p>
+    </div>
+    <div class="progress-summary" id="progress-summary"></div>
+    <div class="chart-area">
+      <h3>Số Lỗi Theo Loại Quy Tắc</h3>
+      <div class="bar-chart" id="bar-chart"></div>
+    </div>
+    <button class="btn-primary" id="analyze-btn">🔍 Phân Tích Lỗi Của Tôi</button>
+    <div class="analysis-panel" id="analysis-panel" style="display:none"></div>
+    <button class="btn-ghost" id="reset-btn">Đặt Lại Tiến Trình</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
